@@ -17,7 +17,7 @@ ARFLAGS=rsv
 ifndef MARCH
 MARCH=native
 endif # !MARCH
-CPUFLAGS=-DUSE_NVIDIA -DUSE_X64 -DKIND_QUAD=$(WP) -m64 -mp -KPIC -Mframe -Meh_frame -Minfo -tp=$(MARCH) -nvmalloc -traceback
+CPUFLAGS=-DUSE_NVIDIA -DUSE_X64 -DKIND_QUAD=$(WP) -m64 -mp -fpic -Mframe -Meh_frame -Minfo -tp=$(MARCH) -nvmalloc -traceback
 FORFLAGS=$(CPUFLAGS) -i8 -Mdclchk -Mlarge_arrays -Mrecursive -Mstack_arrays
 C18FLAGS=$(CPUFLAGS) -c18
 CC=nvc
