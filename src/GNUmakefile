@@ -1,8 +1,8 @@
 ifndef COMPILER
-COMPILER=x64x
+COMPILER:=x64x
 endif # !COMPILER
 include $(COMPILER).mk
-MKFS=GNUmakefile $(COMPILER).mk
+MKFS:=GNUmakefile $(COMPILER).mk
 
 .PHONY: all help clean PHASE0 PHASE1 PHASE2 PHASE3 PHASE4 SHARED TEST
 

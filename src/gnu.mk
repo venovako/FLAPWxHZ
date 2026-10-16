@@ -1,57 +1,57 @@
-SHELL=/bin/bash
-ARCH=$(shell uname)
+SHELL:=/bin/bash
+ARCH:=$(shell uname)
 ifdef NDEBUG
-DEBUG=
+DEBUG:=
 else # DEBUG
-DEBUG=g
+DEBUG:=g
 endif # ?NDEBUG
-RM=rm -rfv
-AR=ar
-ARFLAGS=rsv
+RM:=rm -rfv
+AR:=ar
+ARFLAGS:=rsv
 ifndef MARCH
 ifeq ($(shell uname -m),ppc64le)
-MARCH=mcpu=native -mpower8-fusion -mtraceback=full
+MARCH:=mcpu=native -mpower8-fusion -mtraceback=full
 else # !ppc64le
-MARCH=march=native
+MARCH:=march=native
 endif # ?ppc64le
 endif # !MARCH
-CPUFLAGS=-DUSE_GNU -DUSE_X64 -fPIC -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -fvect-cost-model=unlimited -$(MARCH) -fopenmp
-FORFLAGS=-cpp $(CPUFLAGS) -fdefault-integer-8 -ffree-line-length-none -fstack-arrays
-C18FLAGS=$(CPUFLAGS) -std=gnu18
+CPUFLAGS:=-DUSE_GNU -DUSE_X64 -fPIC -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -fvect-cost-model=unlimited -$(MARCH) -fopenmp
+FORFLAGS:=-cpp $(CPUFLAGS) -fdefault-integer-8 -ffree-line-length-none -fstack-arrays
+C18FLAGS:=$(CPUFLAGS) -std=gnu18
 ifeq ($(ARCH),Darwin)
 ifndef GNU
-GNU=-8
+GNU:=-8
 endif # !GNU
 endif # Darwin
-CC=gcc$(GNU)
-FC=gfortran$(GNU)
+CC:=gcc$(GNU)
+FC:=gfortran$(GNU)
 DBGFLAGS=-Wall -Wextra
 FPUFLAGS=-ffp-contract=fast
 ifdef NDEBUG
-OPTFLAGS=-O$(NDEBUG)
+OPTFLAGS:=-O$(NDEBUG)
 DBGFLAGS += -DNDEBUG
 ifeq ($(ARCH),Darwin)
 OPTFLAGS += -Wa,-q
 endif # Darwin
-OPTFFLAGS=$(OPTFLAGS)
-OPTCFLAGS=$(OPTFLAGS)
-DBGFFLAGS=$(DBGFLAGS) -Wno-compare-reals -Warray-temporaries -Wcharacter-truncation -Wimplicit-procedure -Wfunction-elimination -Wrealloc-lhs-all
-DBGCFLAGS=$(DBGFLAGS)
+OPTFFLAGS:=$(OPTFLAGS)
+OPTCFLAGS:=$(OPTFLAGS)
+DBGFFLAGS:=$(DBGFLAGS) -Wno-compare-reals -Warray-temporaries -Wcharacter-truncation -Wimplicit-procedure -Wfunction-elimination -Wrealloc-lhs-all
+DBGCFLAGS:=$(DBGFLAGS)
 FPUFLAGS += -fno-math-errno
-FPUFFLAGS=$(FPUFLAGS)
-FPUCFLAGS=$(FPUFLAGS)
+FPUFFLAGS:=$(FPUFLAGS)
+FPUCFLAGS:=$(FPUFLAGS)
 else # DEBUG
 OPTFLAGS=-O$(DEBUG)
 DBGFLAGS += -$(DEBUG)
 ifeq ($(ARCH),Darwin)
 OPTFLAGS += -Wa,-q
 endif # ?Darwin
-OPTFFLAGS=$(OPTFLAGS)
-OPTCFLAGS=$(OPTFLAGS)
-DBGFFLAGS=$(DBGFLAGS) -fcheck=array-temps -finit-local-zero -finit-real=snan -finit-derived -Wno-compare-reals -Warray-temporaries -Wcharacter-truncation -Wimplicit-procedure -Wfunction-elimination -Wrealloc-lhs-all #-fcheck=all
-DBGCFLAGS=$(DBGFLAGS) #-ftrapv
-FPUFFLAGS=$(FPUFLAGS) #-ffpe-trap=invalid,zero,overflow
-FPUCFLAGS=$(FPUFLAGS)
+OPTFFLAGS:=$(OPTFLAGS)
+OPTCFLAGS:=$(OPTFLAGS)
+DBGFFLAGS:=$(DBGFLAGS) -fcheck=array-temps -finit-local-zero -finit-real=snan -finit-derived -Wno-compare-reals -Warray-temporaries -Wcharacter-truncation -Wimplicit-procedure -Wfunction-elimination -Wrealloc-lhs-all #-fcheck=all
+DBGCFLAGS:=$(DBGFLAGS) #-ftrapv
+FPUFFLAGS:=$(FPUFLAGS) #-ffpe-trap=invalid,zero,overflow
+FPUCFLAGS:=$(FPUFLAGS)
 endif # ?NDEBUG
 LIBFLAGS=-DMKL_ILP64 -I. -I../../../JACSD/vn
 ifeq ($(ARCH),Linux)
@@ -72,10 +72,10 @@ LDFLAGS += $(shell if [ -L /usr/lib64/libmemkind.so ]; then echo '-lmemkind'; fi
 endif # ?Darwin
 else # !MKLROOT
 ifndef LAPACK
-LAPACK=$(HOME)/lapack-ilp64
+LAPACK:=$(HOME)/lapack-ilp64
 endif # !LAPACK
 LDFLAGS += -L$(LAPACK) -ltmglib -llapack -lrefblas
 endif # ?MKLROOT
 LDFLAGS += -lpthread -lm -ldl
-FFLAGS=$(OPTFFLAGS) $(DBGFFLAGS) $(LIBFLAGS) $(FORFLAGS) $(FPUFFLAGS)
-CFLAGS=$(OPTCFLAGS) $(DBGCFLAGS) $(LIBFLAGS) $(C18FLAGS) $(FPUCFLAGS)
+FFLAGS:=$(OPTFFLAGS) $(DBGFFLAGS) $(LIBFLAGS) $(FORFLAGS) $(FPUFFLAGS)
+CFLAGS:=$(OPTCFLAGS) $(DBGCFLAGS) $(LIBFLAGS) $(C18FLAGS) $(FPUCFLAGS)
